@@ -152,7 +152,7 @@ func generateJSON(b *bytes.Buffer, v interface{}) {
 	case string:
 		b.WriteString(strconv.Quote(v))
 	case error:
-		b.WriteString(strconv.Quote(v.Error()))
+		b.WriteString(strconv.Quote(ErrorToString(v)))
 	default:
 		formatAsJSON(b, v)
 	}
